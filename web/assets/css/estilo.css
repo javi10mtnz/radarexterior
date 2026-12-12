@@ -1,0 +1,83 @@
+/* Radar Exterior · estilo limpio y ligero (sin fuentes externas, para cargar rápido) */
+:root {
+  --tinta: #13213a;
+  --texto: #2b3445;
+  --suave: #5d6778;
+  --fondo: #ffffff;
+  --gris: #f4f6f9;
+  --linea: #e3e7ee;
+  --marca: #0b2545;
+  --enlace: #1d5fd1;
+  --novedad: #e8710a;   /* naranja */
+  --practico: #1d5fd1;  /* azul */
+  --oportunidad: #7b3fc4; /* morado */
+  --antes: #b08d57;     /* arena */
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(19, 33, 58, .06), 0 4px 16px rgba(19, 33, 58, .06);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--enlace); text-underline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { color: var(--tinta); line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: .2em 0 .5em; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 1.8em 0 .6em; }
+h3 { font-size: 1.15rem; margin: 1.4em 0 .4em; }
+
+.contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.contenedor--texto { max-width: 720px; }
+
+.cabecera { border-bottom: 1px solid var(--linea); background: rgba(255,255,255,.92); position: sticky; top: 0; backdrop-filter: saturate(180%) blur(8px); z-index: 10; }
+.cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--marca); text-decoration: none; font-size: 1.1rem; }
+.menu { display: flex; gap: 18px; font-size: .95rem; }
+.menu a { color: var(--texto); text-decoration: none; }
+.menu a:hover { color: var(--enlace); }
+
+.portada { padding: 56px 20px 24px; }
+.portada__entradilla { font-size: 1.2rem; max-width: 680px; color: var(--texto); }
+.portada__publicos { color: var(--suave); }
+.titulo-seccion { margin-top: 1.2em; }
+
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.lista--rejilla { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.tarjeta { background: var(--fondo); border: 1px solid var(--linea); border-radius: var(--radio); padding: 20px; box-shadow: var(--sombra); }
+.tarjeta h3 { margin: .5em 0 .3em; }
+.tarjeta h3 a { color: var(--tinta); text-decoration: none; }
+.tarjeta h3 a:hover { color: var(--enlace); }
+.tarjeta p { margin: 0 0 .6em; color: var(--suave); font-size: .97rem; }
+.tarjeta time { font-size: .85rem; color: var(--suave); }
+
+.etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.etiqueta--novedad { background: var(--novedad); }
+.etiqueta--practico { background: var(--practico); }
+.etiqueta--oportunidad { background: var(--oportunidad); }
+.etiqueta--antes { background: var(--antes); }
+
+.articulo { padding-top: 28px; }
+.migas { font-size: .9rem; color: var(--suave); display: flex; align-items: center; gap: 8px; }
+.migas a { color: var(--suave); }
+.articulo__meta { color: var(--suave); font-size: .9rem; margin: 10px 0 0; }
+.articulo__cuerpo p, .articulo__cuerpo li { font-size: 1.06rem; }
+.articulo__cuerpo ul, .articulo__cuerpo ol { padding-left: 1.3em; }
+.articulo__cuerpo li { margin: .3em 0; }
+.articulo__cuerpo blockquote { margin: 1.2em 0; padding: .6em 1em; border-left: 4px solid var(--practico); background: var(--gris); border-radius: 0 8px 8px 0; }
+.articulo__cuerpo table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: .95rem; display: block; overflow-x: auto; }
+.articulo__cuerpo th, .articulo__cuerpo td { border: 1px solid var(--linea); padding: 8px 10px; text-align: left; vertical-align: top; }
+.articulo__cuerpo th { background: var(--gris); color: var(--tinta); }
+.articulo__cuerpo em:last-child { color: var(--suave); }
+.articulo__cuerpo h2#tu-informe-personalizado + p { background: var(--gris); border: 1px dashed var(--linea); padding: 16px; border-radius: var(--radio); }
+
+.relacionados { margin-top: 48px; }
+.pie { margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--linea); background: var(--gris); color: var(--suave); font-size: .92rem; }
+.pie a { color: var(--suave); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .portada { padding-top: 36px; }
+  .menu { gap: 14px; }
+}

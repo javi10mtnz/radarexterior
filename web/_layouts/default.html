@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="{{ '/' | relative_url }}" aria-label="Radar Exterior, inicio">
+        <img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="28" height="28">
+        <span>Radar Exterior</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="{{ '/' | relative_url }}">Artículos</a>
+        <a href="{{ '/sobre/' | relative_url }}">Qué es Radar Exterior</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    {{ content }}
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Radar Exterior</strong> · {{ site.tagline }}.</p>
+      <p>La información de esta web es general y no constituye asesoramiento. Comprueba siempre los datos en las fuentes oficiales.</p>
+      <p><a href="{{ '/sobre/' | relative_url }}">Qué es Radar Exterior</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>
