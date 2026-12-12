@@ -1,6 +1,0 @@
-{%- assign t = include.tipo | default: '' | upcase -%}
-{%- if t contains 'NOVEDAD' -%}{%- assign clase = 'novedad' -%}{%- assign nombre = 'Novedad' -%}
-{%- elsif t contains 'OPORTUNIDAD' -%}{%- assign clase = 'oportunidad' -%}{%- assign nombre = 'Oportunidad' -%}
-{%- elsif t contains 'ANTES' -%}{%- assign clase = 'antes' -%}{%- assign nombre = 'Antes y ahora' -%}
-{%- else -%}{%- assign clase = 'practico' -%}{%- assign nombre = 'Práctico' -%}{%- endif -%}
-<span class="etiqueta etiqueta--{{ clase }}">{{ nombre }}</span>
