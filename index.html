@@ -36,7 +36,7 @@ layout: default
     {%- if t contains 'NOVEDAD' -%}{%- assign tema = 'novedad' -%}{%- elsif t contains 'OPORTUNIDAD' -%}{%- assign tema = 'oportunidad' -%}{%- elsif t contains 'ANTES' -%}{%- assign tema = 'antes' -%}{%- else -%}{%- assign tema = 'practico' -%}{%- endif -%}
     <li class="tarjeta tarjeta--{{ tema }} aparece">
       <a class="tarjeta__imagen" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
-        {%- if p.image -%}<img src="{{ p.image | relative_url }}" alt="" loading="lazy">{%- else -%}<span class="tarjeta__icono">{% case tema %}{% when 'novedad' %}📡{% when 'oportunidad' %}💡{% when 'antes' %}⚓{% else %}🧰{% endcase %}</span>{%- endif -%}
+        {%- include imagen-tema.html p=p -%}<img src="{{ imagen | relative_url }}" alt="" loading="lazy" width="600" height="338">
       </a>
       <div class="tarjeta__texto">
         {% include etiqueta.html tipo=p.type %}

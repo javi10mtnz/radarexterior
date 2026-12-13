@@ -1,0 +1,17 @@
+{%- comment -%}
+  Elige la ilustración de un artículo. Uso: {% include imagen-tema.html p=page %} → deja la ruta en la variable «imagen».
+  1) Si el artículo trae «image» en su cabecera, se usa esa.
+  2) Si no, se elige por tema según las palabras del título y la palabra clave.
+{%- endcomment -%}
+{%- assign _p = include.p -%}
+{%- assign _txt = ' ' | append: _p.title | append: ' ' | append: _p.keyword | append: ' ' | append: _p.type | downcase -%}
+{%- assign _base = '/assets/img/temas/' -%}
+{%- if _p.image -%}{%- assign imagen = _p.image -%}
+{%- elsif _txt contains 'antes y ahora' -%}{%- assign imagen = _base | append: 'antes-ahora.jpg' -%}
+{%- elsif _txt contains 'arancel' or _txt contains 'taric' or _txt contains ' iva' or _txt contains 'impuesto' -%}{%- assign imagen = _base | append: 'aranceles.jpg' -%}
+{%- elsif _txt contains 'aduana' or _txt contains ' dua' or _txt contains 'eori' or _txt contains 'despacho' -%}{%- assign imagen = _base | append: 'aduana.jpg' -%}
+{%- elsif _txt contains 'document' or _txt contains 'certificado' or _txt contains 'origen' or _txt contains 'factura' or _txt contains 'licencia' -%}{%- assign imagen = _base | append: 'documentos.jpg' -%}
+{%- elsif _txt contains 'incoterm' or _txt contains 'puerto' or _txt contains 'contenedor' -%}{%- assign imagen = _base | append: 'puerto.jpg' -%}
+{%- elsif _txt contains 'mercado' or _txt contains 'oportunidad' or _txt contains 'país' or _txt contains 'acuerdo' -%}{%- assign imagen = _base | append: 'mundo.jpg' -%}
+{%- else -%}{%- assign imagen = _base | append: 'barco.jpg' -%}
+{%- endif -%}

@@ -25,7 +25,7 @@ layout: default
           </span>
         </p>
       </div>
-      {%- assign imagen = page.image | default: '/assets/img/temas/barco.jpg' %}
+      {%- include imagen-tema.html p=page %}
       <img class="articulo__imagen" src="{{ imagen | relative_url }}" alt="{{ page.image_alt | escape }}" width="1200" height="675" fetchpriority="high">
     </div>
   </header>
@@ -51,6 +51,8 @@ layout: default
   <ul class="lista lista--rejilla">
     {%- for p in otros limit: 3 %}
     <li class="tarjeta aparece">
+      {%- include imagen-tema.html p=p %}
+      <a class="tarjeta__imagen" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ imagen | relative_url }}" alt="" loading="lazy" width="600" height="338"></a>
       <div class="tarjeta__texto">
         {% include etiqueta.html tipo=p.type %}
         <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
