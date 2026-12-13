@@ -3,16 +3,17 @@
 <head>
 {% include head.html %}
 </head>
-<body>
+<body class="{% if page.layout == 'articulo' %}pagina-articulo{% else %}pagina-{{ page.url | slugify | default: 'inicio' }}{% endif %}">
+  {%- if page.layout == 'articulo' %}<div class="progreso" aria-hidden="true"></div>{% endif %}
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
       <a class="marca" href="{{ '/' | relative_url }}" aria-label="Radar Exterior, inicio">
-        <img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="28" height="28">
-        <span>Radar Exterior</span>
+        <span class="marca__radar" aria-hidden="true"></span>
+        <span>Radar <b>Exterior</b></span>
       </a>
       <nav class="menu" aria-label="Principal">
-        <a href="{{ '/' | relative_url }}">Artículos</a>
-        <a href="{{ '/sobre/' | relative_url }}">Qué es Radar Exterior</a>
+        <a href="{{ '/' | relative_url }}#articulos">Artículos</a>
+        <a href="{{ '/sobre/' | relative_url }}">Quiénes somos</a>
       </nav>
     </div>
   </header>
@@ -20,11 +21,16 @@
     {{ content }}
   </main>
   <footer class="pie">
-    <div class="contenedor">
-      <p><strong>Radar Exterior</strong> · {{ site.tagline }}.</p>
-      <p>La información de esta web es general y no constituye asesoramiento. Comprueba siempre los datos en las fuentes oficiales.</p>
-      <p><a href="{{ '/sobre/' | relative_url }}">Qué es Radar Exterior</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    <div class="ola" aria-hidden="true"></div>
+    <div class="contenedor pie__fila">
+      {% include personaje.html quien="vera" pose="despide" clase="pie__vera" %}
+      <div>
+        <p class="pie__frase">«Vera lo ha visto primero». Nos vemos en el próximo.</p>
+        <p>La información de esta web es general y no constituye asesoramiento. Comprueba siempre los datos en las fuentes oficiales.</p>
+        <p><a href="{{ '/sobre/' | relative_url }}">Quiénes somos</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+      </div>
     </div>
   </footer>
+  <script src="{{ '/assets/js/vida.js' | relative_url }}" defer></script>
 </body>
 </html>

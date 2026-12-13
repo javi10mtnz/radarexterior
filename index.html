@@ -1,22 +1,49 @@
 ---
 layout: default
 ---
-<section class="portada contenedor">
-  <h1>Comercio internacional, explicado como se habla</h1>
-  <p class="portada__entradilla">Vera te explica en un minuto lo que necesitas saber para vender fuera de España. Aquí tienes la versión completa: paso a paso, con ejemplos y con las fuentes oficiales.</p>
-  <p class="portada__publicos">Para quien empieza, para empresas que ya exportan y para las que quieren empezar.</p>
+<section class="portada">
+  <canvas id="escena-3d" class="portada__3d" data-src="{{ '/assets/js/escena.js' | relative_url }}" aria-hidden="true"></canvas>
+  {% include contenedores.html %}
+  <div class="contenedor portada__fila">
+    <div class="portada__texto">
+      <p class="chapa">🌍 Comercio internacional para empresas españolas</p>
+      <h1>Vender fuera de España, <span class="subraya">explicado como se habla</span></h1>
+      <p class="portada__entradilla">Vera te cuenta en un minuto lo que necesitas saber para exportar. Aquí tienes la versión completa: paso a paso, con ejemplos y con las fuentes oficiales.</p>
+      <div class="portada__botones">
+        <a class="boton" href="#articulos">Ver artículos</a>
+        <a class="boton boton--claro" href="{{ '/sobre/' | relative_url }}">¿Quién es Vera?</a>
+      </div>
+    </div>
+    <div class="portada__vera">
+      <p class="bocadillo" data-frases='["¡Hola! Soy Vera 👋","Hoy te explico algo útil para exportar","Ojo: aquí todo lleva su fuente oficial","En corto: un concepto por vídeo"]'>¡Hola! Soy Vera 👋</p>
+      {% include personaje.html quien="vera" pose="saluda" clase="portada__personaje" %}
+    </div>
+  </div>
 </section>
 
-<section class="contenedor" aria-labelledby="ultimos">
-  <h2 id="ultimos" class="titulo-seccion">Últimos artículos</h2>
+<section class="publicos contenedor aparece" aria-label="Para quién es">
+  <div class="publico"><span class="publico__icono">🚀</span><h2>Empiezas</h2><p>Lo básico sin tecnicismos: qué es cada cosa y por qué importa.</p></div>
+  <div class="publico"><span class="publico__icono">📦</span><h2>Ya exportas</h2><p>Novedades, trucos y errores que cuestan dinero.</p></div>
+  <div class="publico"><span class="publico__icono">🧭</span><h2>Quieres empezar</h2><p>Oportunidades y primeros pasos para salir fuera.</p></div>
+</section>
+
+<section class="contenedor" id="articulos" aria-labelledby="ultimos">
+  <h2 id="ultimos" class="titulo-seccion aparece">Últimos artículos</h2>
   {%- if site.posts.size > 0 %}
   <ul class="lista lista--rejilla">
     {%- for p in site.posts %}
-    <li class="tarjeta">
-      {% include etiqueta.html tipo=p.type %}
-      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-      <p>{{ p.summary }}</p>
-      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+    {%- assign t = p.type | default: '' | upcase -%}
+    {%- if t contains 'NOVEDAD' -%}{%- assign tema = 'novedad' -%}{%- elsif t contains 'OPORTUNIDAD' -%}{%- assign tema = 'oportunidad' -%}{%- elsif t contains 'ANTES' -%}{%- assign tema = 'antes' -%}{%- else -%}{%- assign tema = 'practico' -%}{%- endif -%}
+    <li class="tarjeta tarjeta--{{ tema }} aparece">
+      <a class="tarjeta__imagen" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- if p.image -%}<img src="{{ p.image | relative_url }}" alt="" loading="lazy">{%- else -%}<span class="tarjeta__icono">{% case tema %}{% when 'novedad' %}📡{% when 'oportunidad' %}💡{% when 'antes' %}⚓{% else %}🧰{% endcase %}</span>{%- endif -%}
+      </a>
+      <div class="tarjeta__texto">
+        {% include etiqueta.html tipo=p.type %}
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <p>{{ p.summary }}</p>
+        <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+      </div>
     </li>
     {%- endfor %}
   </ul>

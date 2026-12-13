@@ -1,29 +1,55 @@
 ---
 layout: default
 ---
-<article class="articulo contenedor contenedor--texto">
-  <nav class="migas" aria-label="Estás en">
-    <a href="{{ '/' | relative_url }}">Inicio</a> › {% include etiqueta.html tipo=page.type %}
-  </nav>
-  <p class="articulo__meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>
-    {%- assign palabras = content | strip_html | number_of_words -%}
-    · {{ palabras | divided_by: 200 | plus: 1 }} min de lectura
-  </p>
-  <div class="articulo__cuerpo">
+{%- assign t = page.type | default: '' | upcase -%}
+{%- if t contains 'NOVEDAD' -%}{%- assign tema = 'novedad' -%}{%- assign coletilla = 'Vera lo ha visto primero' -%}
+{%- elsif t contains 'OPORTUNIDAD' -%}{%- assign tema = 'oportunidad' -%}{%- assign coletilla = 'Vera te lo explica' -%}
+{%- elsif t contains 'ANTES' -%}{%- assign tema = 'antes' -%}{%- assign coletilla = 'Hoy Vera invita a Paco Puerto' -%}
+{%- else -%}{%- assign tema = 'practico' -%}{%- assign coletilla = 'Vera te lo explica' -%}{%- endif -%}
+{%- if tema == 'antes' or page.paco -%}{%- assign con_paco = true -%}{%- endif -%}
+<article class="articulo tema--{{ tema }}">
+  <header class="articulo__cabecera">
+    {% include contenedores.html %}
+    <div class="contenedor contenedor--texto">
+      <nav class="migas" aria-label="Estás en">
+        <a href="{{ '/' | relative_url }}">Inicio</a> › {% include etiqueta.html tipo=page.type %}
+      </nav>
+      <div class="presenta">
+        {% include personaje.html quien="vera" pose="explica" clase="presenta__vera" %}
+        {%- if con_paco %}{% include personaje.html quien="paco" pose="cafe" clase="presenta__paco" %}{% endif %}
+        <p class="presenta__texto"><b>{{ coletilla }}</b>
+          <span>
+            {%- assign palabras = content | strip_html | number_of_words -%}
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time> · {{ palabras | divided_by: 200 | plus: 1 }} min de lectura
+          </span>
+        </p>
+      </div>
+      {%- assign imagen = page.image | default: '/assets/img/temas/barco.jpg' %}
+      <img class="articulo__imagen" src="{{ imagen | relative_url }}" alt="{{ page.image_alt | escape }}" width="1200" height="675" fetchpriority="high">
+    </div>
+  </header>
+  <div class="contenedor contenedor--texto articulo__cuerpo">
     {{ content }}
   </div>
+  {%- if con_paco %}
+  <aside class="contenedor contenedor--texto paco aparece">
+    {% include personaje.html quien="paco" pose="cafe" clase="paco__img" %}
+    <div><p class="paco__nombre">Paco Puerto</p><p>«{{ page.paco_dice | default: 'Mira, chiquillo: esto ya pasó antes en el puerto. Lo que cuenta Vera es cómo te afecta hoy.' }}»</p></div>
+  </aside>
+  {%- endif %}
 </article>
 {%- assign otros = site.posts | where_exp: "p", "p.url != page.url" -%}
 {%- if otros.size > 0 %}
-<section class="contenedor contenedor--texto relacionados" aria-labelledby="mas">
-  <h2 id="mas">Sigue leyendo</h2>
-  <ul class="lista">
+<section class="contenedor relacionados" aria-labelledby="mas">
+  <h2 id="mas" class="aparece">Sigue leyendo</h2>
+  <ul class="lista lista--rejilla">
     {%- for p in otros limit: 3 %}
-    <li class="tarjeta">
-      {% include etiqueta.html tipo=p.type %}
-      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-      <p>{{ p.summary }}</p>
+    <li class="tarjeta aparece">
+      <div class="tarjeta__texto">
+        {% include etiqueta.html tipo=p.type %}
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <p>{{ p.summary }}</p>
+      </div>
     </li>
     {%- endfor %}
   </ul>

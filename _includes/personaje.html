@@ -1,0 +1,12 @@
+{%- comment -%}
+  Muestra la imagen de un personaje si existe en assets/img; si no, un distintivo de radar.
+  Uso: include personaje.html quien="vera" pose="saluda" clase="..."
+{%- endcomment -%}
+{%- assign ruta = '/assets/img/' | append: include.quien | append: '-' | append: include.pose | append: '.png' -%}
+{%- assign img = site.static_files | where: "path", ruta | first -%}
+{%- if include.quien == 'paco' -%}{%- assign nombre = 'Paco Puerto' -%}{%- else -%}{%- assign nombre = 'Vera, presentadora de Radar Exterior' -%}{%- endif -%}
+{%- if img -%}
+<img class="personaje {{ include.clase }}" src="{{ ruta | relative_url }}" alt="{{ nombre }}" loading="lazy" decoding="async">
+{%- else -%}
+<span class="personaje personaje--hueco {{ include.clase }}" aria-hidden="true"><span class="radar-mini"></span></span>
+{%- endif -%}
