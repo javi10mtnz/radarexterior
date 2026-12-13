@@ -6,7 +6,7 @@
 {%- assign img = site.static_files | where: "path", ruta | first -%}
 {%- if include.quien == 'paco' -%}{%- assign nombre = 'Paco Puerto' -%}{%- else -%}{%- assign nombre = 'Vera, presentadora de Radar Exterior' -%}{%- endif -%}
 {%- if img -%}
-<img class="personaje {{ include.clase }}" src="{{ ruta | relative_url }}" alt="{{ nombre }}" loading="lazy" decoding="async">
+<img class="personaje {{ include.clase }}" src="{{ ruta | relative_url }}" alt="{{ nombre }}" loading="{{ include.carga | default: 'lazy' }}" decoding="async">
 {%- else -%}
 <span class="personaje personaje--hueco {{ include.clase }}" aria-hidden="true"><span class="radar-mini"></span></span>
 {%- endif -%}

@@ -137,7 +137,8 @@ function iniciar(lienzo) {
       f.c.rotation.y += f.giro; f.c.rotation.x += f.giro * 0.5;
     });
     camara.position.x += (raton.x * 1.2 - camara.position.x) * 0.04;
-    camara.lookAt(0, 0, 0);
+    // En pantalla ancha el globo queda a la derecha, detrás de Vera, para no tapar el titular
+    camara.lookAt(camara.aspect > 1.3 ? -2.6 : 0, 0, 0);
     render.render(escena, camara);
   })();
   lienzo.classList.add('listo');

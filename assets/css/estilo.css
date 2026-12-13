@@ -53,6 +53,8 @@ h3 { font-size: 1.18rem; margin: 1.4em 0 .4em; }
   clip-path: polygon(0 60%, 10% 45%, 22% 58%, 35% 40%, 50% 55%, 63% 38%, 78% 56%, 90% 42%, 100% 55%, 100% 100%, 0 100%); }
 .portada__3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
 .portada__3d.listo { opacity: 1; }
+.portada::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,26,58,.92) 0%, rgba(10,26,58,.6) 38%, transparent 62%); }
 .portada__3d.listo ~ .flota { display: none; }
 .portada__fila { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; min-height: 440px; }
 .portada h1 { color: #fff; }
@@ -142,6 +144,7 @@ h3 { font-size: 1.18rem; margin: 1.4em 0 .4em; }
 .articulo__cabecera .flota { opacity: .55; }
 .migas { font-size: .9rem; color: #c8d4f0; display: flex; align-items: center; gap: 8px; }
 .migas a { color: #c8d4f0; }
+.articulo__titulo { color: #fff; font-size: clamp(1.8rem, 4.2vw, 2.7rem); margin: .5em 0 .2em; }
 .presenta { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 .presenta__vera, .presenta__paco { width: 84px; height: 84px; object-fit: cover; object-position: top; border-radius: 50%; background: #fff; border: 3px solid var(--c); }
 .presenta__paco { margin-left: -30px; }

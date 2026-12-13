@@ -14,9 +14,10 @@ layout: default
       <nav class="migas" aria-label="Estás en">
         <a href="{{ '/' | relative_url }}">Inicio</a> › {% include etiqueta.html tipo=page.type %}
       </nav>
+      <h1 class="articulo__titulo">{{ page.title }}</h1>
       <div class="presenta">
-        {% include personaje.html quien="vera" pose="explica" clase="presenta__vera" %}
-        {%- if con_paco %}{% include personaje.html quien="paco" pose="cafe" clase="presenta__paco" %}{% endif %}
+        {% include personaje.html quien="vera" pose="explica" clase="presenta__vera" carga="eager" %}
+        {%- if con_paco %}{% include personaje.html quien="paco" pose="cafe" clase="presenta__paco" carga="eager" %}{% endif %}
         <p class="presenta__texto"><b>{{ coletilla }}</b>
           <span>
             {%- assign palabras = content | strip_html | number_of_words -%}
@@ -28,8 +29,13 @@ layout: default
       <img class="articulo__imagen" src="{{ imagen | relative_url }}" alt="{{ page.image_alt | escape }}" width="1200" height="675" fetchpriority="high">
     </div>
   </header>
+  {%- assign cuerpo = content -%}
+  {%- if content contains '</h1>' -%}
+    {%- assign h1 = content | split: '</h1>' | first | append: '</h1>' -%}
+    {%- assign cuerpo = content | remove_first: h1 -%}
+  {%- endif %}
   <div class="contenedor contenedor--texto articulo__cuerpo">
-    {{ content }}
+    {{ cuerpo }}
   </div>
   {%- if con_paco %}
   <aside class="contenedor contenedor--texto paco aparece">
