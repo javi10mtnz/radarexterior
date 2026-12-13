@@ -23,4 +23,4 @@
 <meta name="twitter:description" content="{{ descripcion | escape }}">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}?v={{ site.time | date: '%s' }}">

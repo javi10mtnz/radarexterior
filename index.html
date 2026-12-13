@@ -2,7 +2,7 @@
 layout: default
 ---
 <section class="portada">
-  <canvas id="escena-3d" class="portada__3d" data-src="{{ '/assets/js/escena.js' | relative_url }}" aria-hidden="true"></canvas>
+  <canvas id="escena-3d" class="portada__3d" data-src="{{ '/assets/js/escena.js' | relative_url }}?v={{ site.time | date: '%s' }}" aria-hidden="true"></canvas>
   {% include contenedores.html %}
   <div class="contenedor portada__fila">
     <div class="portada__texto">
