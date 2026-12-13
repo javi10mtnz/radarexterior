@@ -204,8 +204,9 @@ h3 { font-size: 1.18rem; margin: 1.4em 0 .4em; }
   body { font-size: 16px; }
   .portada { padding-bottom: 90px; }
   .portada__fila { grid-template-columns: 1fr; min-height: 0; }
-  .portada__vera { order: -1; }
-  .portada__personaje { width: 220px; }
+  .portada__vera { flex-direction: row; align-items: flex-end; justify-content: center; gap: 6px; }
+  .portada__vera .bocadillo { align-self: center; max-width: 170px; font-size: .9rem; }
+  .portada__personaje { width: 150px; }
   .portada__personaje.personaje--hueco { width: 150px; }
   .publicos { grid-template-columns: 1fr; }
   .cubo { --w: 60px; --h: 26px; --d: 26px; }
